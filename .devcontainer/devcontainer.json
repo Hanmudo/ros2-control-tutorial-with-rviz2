@@ -1,0 +1,25 @@
+{
+  "name": "ROS 2 Dev Container",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "workspaceFolder": "/workspaces/sim_rhine",
+  "mounts": [
+    "source=${localWorkspaceFolder}/workspace,target=/workspace,type=bind"
+  ],
+  "runArgs": [
+    "--env=DISPLAY=${env:DISPLAY}",
+    "--env=XDG_RUNTIME_DIR=${env:XDG_RUNTIME_DIR}",
+    "--volume=/tmp/.X11-unix:/tmp/.X11-unix:rw",
+    "--device=/dev/dri",  // GPU toegang --gpus=all for NVIDIA devices
+    "--privileged"        // nodig voor sommige GUI lib access
+  ],
+  "settings": {
+    "terminal.integrated.shell.linux": "/bin/bash"
+  },
+  "extensions": [
+    "ms-vscode.cpptools",
+    "ms-iot.vscode-ros"
+  ],
+  "postCreateCommand": "/bin/bash -c 'source /opt/ros/jazzy/setup.bash && rosdep update && pip3 install -r /workspaces/sim_rhine/workspace/requirements.txt --break-system-packages' "
+}
